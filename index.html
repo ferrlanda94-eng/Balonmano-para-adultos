@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handball Academy — Balonmano Juvenil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F172A;--card:rgba(30,41,59,.55);--text:#F9FAFB;--muted:#94A3B8;
+  --blue:#2563EB;--blue-dk:#1D4ED8;--cyan:#06B6D4;--orange:#F97316;
+  --r:16px;--rs:10px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:'Poppins',sans-serif;border:none;outline:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,h4{font-family:'Montserrat',sans-serif;line-height:1.12;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,6.5vw,4.5rem);font-weight:900}
+h2{font-size:clamp(1.5rem,4vw,2.5rem);font-weight:800}
+h3{font-size:clamp(1.05rem,2.2vw,1.3rem);font-weight:700}
+p{color:var(--muted);font-size:clamp(.87rem,1.3vw,1rem)}
+.sp{padding:clamp(56px,8vw,110px) clamp(18px,5vw,80px)}
+.lb{font-family:'Inter',sans-serif;font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--cyan);margin-bottom:.5rem}
+.sh{text-align:center;margin-bottom:3.2rem;max-width:620px;margin-left:auto;margin-right:auto}
+.sh h2{margin-bottom:.65rem}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.fl{animation:fla 7s ease-in-out infinite}
+@keyframes fla{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+
+/* === NAV === */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(15,23,42,.72);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,.04);transition:background .3s}
+.nav-in{max-width:1260px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.72rem 1.5rem}
+.nav-logo{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.22rem;background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-logo span{font-weight:400;opacity:.55;-webkit-text-fill-color:var(--muted)}
+.nav-ul{display:flex;gap:1.35rem;list-style:none;align-items:center}
+.nav-ul a{font-family:'Inter',sans-serif;font-size:.8rem;font-weight:500;color:var(--muted);transition:color .3s;position:relative}
+.nav-ul a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--cyan);transition:width .3s}
+.nav-ul a:hover{color:var(--text)}
+.nav-ul a:hover::after{width:100%}
+.ham{display:none;flex-direction:column;gap:5px;background:none;padding:4px}
+.ham span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+.ham.on span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.ham.on span:nth-child(2){opacity:0}
+.ham.on span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+@media(max-width:768px){
+  .ham{display:flex}
+  .nav-ul{position:fixed;top:0;right:-100%;width:72%;max-width:300px;height:100vh;background:rgba(15,23,42,.97);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);flex-direction:column;padding:5rem 2rem 2rem;gap:1.15rem;transition:right .4s cubic-bezier(.4,0,.2,1);border-left:1px solid rgba(255,255,255,.05)}
+  .nav-ul.open{right:0}
+}
+
+/* === HERO === */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:80px}
+.hero-cv{position:absolute;inset:0;z-index:0}
+.hero-cv canvas{width:100%;height:100%}
+.hero-gr{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 22% 42%,rgba(37,99,235,.13) 0%,transparent 55%),radial-gradient(ellipse at 78% 30%,rgba(6,182,212,.08) 0%,transparent 48%),radial-gradient(ellipse at 50% 92%,rgba(249,115,22,.06) 0%,transparent 38%),linear-gradient(180deg,rgba(15,23,42,0) 0%,rgba(15,23,42,.55) 100%)}
+.hero-ct{position:relative;z-index:2;text-align:center;max-width:840px;padding:0 1.5rem}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(37,99,235,.09);border:1px solid rgba(37,99,235,.2);padding:.32rem 1rem;border-radius:50px;font-family:'Inter',sans-serif;font-size:.74rem;font-weight:600;color:var(--cyan);margin-bottom:1.6rem}
+.hero-badge i{width:6px;height:6px;background:var(--cyan);border-radius:50%;animation:pd 2s infinite}
+@keyframes pd{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{margin-bottom:1rem}
+.gt{background:linear-gradient(135deg,var(--blue),var(--cyan),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-d{max-width:540px;margin:0 auto 2rem;font-size:clamp(.9rem,1.6vw,1.1rem)}
+.hero-btn{display:inline-flex;align-items:center;gap:.6rem;background:linear-gradient(135deg,var(--blue),var(--blue-dk));color:#fff;padding:.82rem 2rem;border-radius:12px;font-weight:600;font-size:.98rem;transition:all .35s;box-shadow:0 4px 28px rgba(37,99,235,.32)}
+.hero-btn:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(37,99,235,.48)}
+.hero-btn:active{transform:translateY(-1px) scale(.98)}
+.hero-btn svg{width:18px;height:18px;transition:transform .3s}
+.hero-btn:hover svg{transform:translateX(3px)}
+.hero-stats{display:flex;justify-content:center;gap:clamp(1.4rem,5vw,4rem);margin-top:3.5rem;flex-wrap:wrap}
+.hs{text-align:center}
+.hs .n{font-family:'Montserrat',sans-serif;font-size:clamp(1.6rem,4vw,2.6rem);font-weight:900}
+.hs .n .a{color:var(--cyan)}
+.hs .l{font-family:'Inter',sans-serif;font-size:.7rem;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:.1rem}
+
+/* === REVEAL === */
+.rv{opacity:0;transform:translateY(38px);transition:opacity .8s ease,transform .8s ease}
+.rv-l{opacity:0;transform:translateX(-38px);transition:opacity .8s ease,transform .8s ease}
+.rv-r{opacity:0;transform:translateX(38px);transition:opacity .8s ease,transform .8s ease}
+.rv-s{opacity:0;transform:scale(.92);transition:opacity .8s ease,transform .8s ease}
+.vis{opacity:1!important;transform:none!important}
+
+/* === CARDS === */
+.card{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.05);border-radius:var(--r);padding:1.65rem;transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--cyan));opacity:0;transition:opacity .4s}
+.card::after{content:'';position:absolute;top:-60%;left:-60%;width:220%;height:220%;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(37,99,235,.06) 0%,transparent 50%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 20px 40px rgba(0,0,0,.25),0 0 50px rgba(37,99,235,.06)}
+.card:hover::before{opacity:1}
+.card:hover::after{opacity:1}
+.ci{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:.9rem;font-weight:700;font-family:'Montserrat',sans-serif}
+.ci.bl{background:rgba(37,99,235,.12);color:var(--blue)}
+.ci.cy{background:rgba(6,182,212,.12);color:var(--cyan)}
+.ci.or{background:rgba(249,115,22,.12);color:var(--orange)}
+.card h3{margin-bottom:.5rem;font-size:1.08rem}
+.card p{font-size:.86rem;line-height:1.6}
+
+/* === INTRO === */
+.intro-g{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+@media(max-width:768px){.intro-g{grid-template-columns:1fr}}
+.intro-vis{position:relative;min-height:400px;border-radius:var(--r);overflow:hidden;background:linear-gradient(145deg,rgba(37,99,235,.07),rgba(6,182,212,.04));border:1px solid rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center}
+.intro-vis svg{width:76%;height:auto;filter:drop-shadow(0 0 28px rgba(6,182,212,.12))}
+.intro-tx h2{margin-bottom:1rem}
+.intro-tx p{margin-bottom:1rem}
+.ihl-list{display:flex;flex-direction:column;gap:.7rem;margin-top:1.4rem}
+.ihl{display:flex;align-items:center;gap:.7rem;font-family:'Inter',sans-serif;font-size:.86rem;font-weight:500;color:var(--text)}
+.ihl .d{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.ihl .d.b{background:var(--blue);box-shadow:0 0 10px rgba(37,99,235,.5)}
+.ihl .d.c{background:var(--cyan);box-shadow:0 0 10px rgba(6,182,212,.5)}
+.ihl .d.o{background:var(--orange);box-shadow:0 0 10px rgba(249,115,22,.5)}
+
+/* === RULES === */
+.rules-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.3rem}
+
+/* === GALLERY HOVER EXACTO === */
+.gallery {
+  --g: 8px;
+  display: grid;
+  clip-path: inset(1px);
+}
+.gallery > img {
+  --_p: calc(-1*var(--g));
+  grid-area: 1/1;
+  width: 350px;
+  aspect-ratio: 1;
+  cursor: pointer;
+  transition: .4s .1s;
+  object-fit: cover;
+  border-radius: 20px;
+}
+.gallery > img:first-child {
+  clip-path: polygon(
+    0 0,
+    calc(100% + var(--_p)) 0,
+    0 calc(100% + var(--_p))
+  );
+}
+.gallery > img:last-child {
+  clip-path: polygon(
+    100% 100%,
+    100% calc(0% - var(--_p)),
+    calc(0% - var(--_p)) 100%
+  );
+}
+.gallery:hover > img:last-child,
+.gallery:hover > img:first-child:hover{
+  --_p: calc(50% - var(--g));
+}
+.gallery:hover > img:first-child,
+.gallery:hover > img:first-child:hover + img{
+  --_p: calc(-50% - var(--g));
+}
+
+/* === SHOTS === */
+.shots-bg{background:rgba(15,23,42,.45)}
+.shots-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem}
+.shot-c{text-align:center}
+.shot-c h3{margin-bottom:.4rem}
+.shot-c>p{font-size:.84rem;margin-bottom:1rem;max-width:320px;margin-left:auto;margin-right:auto}
+.shot-c .gallery{max-width:350px;margin:0 auto}
+.shot-c .gallery>img{width:100%}
+
+/* === GOALKEEPER === */
+.gk-bg{background:linear-gradient(180deg,transparent,rgba(37,99,235,.03) 50%,transparent)}
+.gk-lay{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+@media(max-width:900px){.gk-lay{grid-template-columns:1fr}}
+.gk-vis{position:relative;min-height:420px;border-radius:var(--r);overflow:hidden;background:linear-gradient(160deg,rgba(249,115,22,.06),rgba(37,99,235,.04));border:1px solid rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center}
+.gk-vis svg{width:80%;height:auto;filter:drop-shadow(0 0 30px rgba(249,115,22,.1))}
+.gk-feat{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:1.1rem 0}
+.gf{display:flex;align-items:center;gap:.4rem;font-family:'Inter',sans-serif;font-size:.82rem;color:var(--text)}
+.gf svg{width:16px;height:16px;color:var(--cyan);flex-shrink:0}
+.gk-stat-row{display:flex;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap}
+.gk-stat{flex:1;min-width:100px;padding:1rem;background:rgba(30,41,59,.4);border:1px solid rgba(255,255,255,.04);border-radius:var(--rs);text-align:center}
+.gk-stat .val{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.6rem;color:var(--orange)}
+.gk-stat .txt{font-family:'Inter',sans-serif;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.15rem}
+
+/* === INTERACTIVE GOAL / SAVE BUTTONS === */
+.interact-row{display:flex;gap:1.2rem;margin-top:1.8rem;flex-wrap:wrap}
+.interact-btn{flex:1;min-width:140px;padding:1rem 1.2rem;border-radius:var(--rs);font-family:'Montserrat',sans-serif;font-weight:700;font-size:.95rem;transition:all .3s;position:relative;overflow:hidden;text-align:center}
+.interact-btn:active{transform:scale(.95)}
+.goal-btn{background:linear-gradient(135deg,rgba(249,115,22,.15),rgba(249,115,22,.06));border:1px solid rgba(249,115,22,.25);color:var(--orange)}
+.goal-btn:hover{background:linear-gradient(135deg,rgba(249,115,22,.25),rgba(249,115,22,.1));box-shadow:0 0 30px rgba(249,115,22,.15);transform:translateY(-2px)}
+.save-btn{background:linear-gradient(135deg,rgba(6,182,212,.15),rgba(6,182,212,.06));border:1px solid rgba(6,182,212,.25);color:var(--cyan)}
+.save-btn:hover{background:linear-gradient(135deg,rgba(6,182,212,.25),rgba(6,182,212,.1));box-shadow:0 0 30px rgba(6,182,212,.15);transform:translateY(-2px)}
+
+/* === GOAL ANIMATION CANVAS === */
+.goal-canvas-wrap{position:relative;width:100%;max-width:500px;margin:2rem auto 0;border-radius:var(--r);overflow:hidden;background:rgba(30,41,59,.3);border:1px solid rgba(255,255,255,.04)}
+.goal-canvas-wrap canvas{width:100%;height:260px;display:block}
+.goal-text-overlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(2.5rem,8vw,5rem);color:var(--orange);text-shadow:0 0 40px rgba(249,115,22,.6),0 0 80px rgba(249,115,22,.3);pointer-events:none;opacity:0;transition:none;z-index:5}
+.goal-text-overlay.show{animation:goalPop .6s cubic-bezier(.2,1.2,.4,1) forwards}
+.save-text-overlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(1.8rem,6vw,3.5rem);color:var(--cyan);text-shadow:0 0 40px rgba(6,182,212,.6),0 0 80px rgba(6,182,212,.3);pointer-events:none;opacity:0;transition:none;z-index:5}
+.save-text-overlay.show{animation:goalPop .6s cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes goalPop{0%{transform:translate(-50%,-50%) scale(0);opacity:0}50%{opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+
+/* === GALLERY SECTION === */
+.gal-bg{background:rgba(15,23,42,.4)}
+.gal-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.5rem}
+.gal-i h3{margin-bottom:.4rem;font-size:1rem}
+.gal-i>p{font-size:.82rem;margin-bottom:1rem;max-width:310px;margin-left:auto;margin-right:auto}
+.gal-i .gallery{max-width:350px;margin:0 auto}
+.gal-i .gallery>img{width:100%}
+
+/* === QUIZ === */
+.quiz-bg{background:linear-gradient(180deg,transparent,rgba(37,99,235,.03) 40%,rgba(249,115,22,.02) 70%,transparent)}
+.quiz-ct{max-width:640px;margin:0 auto}
+.qpb{width:100%;height:5px;background:rgba(255,255,255,.05);border-radius:10px;margin-bottom:1.8rem;overflow:hidden}
+.qpf{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:10px;transition:width .5s cubic-bezier(.4,0,.2,1);width:0%}
+.qpt{font-family:'Inter',sans-serif;font-size:.76rem;color:var(--muted);margin-bottom:.65rem;display:flex;justify-content:space-between}
+.qc{background:rgba(30,41,59,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.05);border-radius:var(--r);padding:2.2rem;position:relative;overflow:hidden}
+.qq{font-family:'Montserrat',sans-serif;font-size:clamp(1.02rem,2.3vw,1.3rem);font-weight:700;margin-bottom:1.8rem;line-height:1.4;transition:opacity .3s,transform .3s}
+.qo{display:flex;flex-direction:column;gap:.65rem}
+.qob{width:100%;text-align:left;padding:.85rem 1.15rem;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);border-radius:var(--rs);color:var(--text);font-size:.9rem;transition:all .3s;display:flex;align-items:center;position:relative;overflow:hidden}
+.qob:hover:not(.dis){background:rgba(37,99,235,.07);border-color:rgba(37,99,235,.22);transform:translateX(4px)}
+.qob:active:not(.dis){transform:translateX(2px) scale(.99)}
+.qob.ok{background:rgba(6,182,212,.12)!important;border-color:rgba(6,182,212,.35)!important;color:#22D3EE!important;box-shadow:0 0 25px rgba(6,182,212,.12)}
+.qob.no{background:rgba(239,68,68,.08)!important;border-color:rgba(239,68,68,.25)!important;color:#F87171!important;box-shadow:0 0 25px rgba(239,68,68,.08)}
+.qob.shake{animation:qShake .4s ease}
+@keyframes qShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.qob.pulse-glow{animation:qPulse .5s ease}
+@keyframes qPulse{0%{box-shadow:0 0 0 0 rgba(6,182,212,.4)}70%{box-shadow:0 0 0 12px rgba(6,182,212,0)}100%{box-shadow:0 0 0 0 rgba(6,182,212,0)}}
+.qob.dis{pointer-events:none;opacity:.5}.qob.dis.ok{opacity:1}
+.ol{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:6px;background:rgba(255,255,255,.05);font-family:'Inter',sans-serif;font-size:.72rem;font-weight:600;margin-right:.7rem;flex-shrink:0;transition:all .3s}
+.qob.ok .ol{background:rgba(6,182,212,.2);color:#22D3EE}
+.qob.no .ol{background:rgba(239,68,68,.15);color:#F87171}
+.qn{display:none;margin-top:1.4rem;background:linear-gradient(135deg,var(--blue),var(--blue-dk));color:#fff;padding:.72rem 1.7rem;border-radius:10px;font-weight:600;font-size:.9rem;transition:all .3s;box-shadow:0 4px 20px rgba(37,99,235,.28)}
+.qn:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(37,99,235,.42)}
+.qn:active{transform:translateY(0) scale(.97)}
+.qn.sh{display:inline-flex}
+.qr{text-align:center;padding:1.5rem 0}
+.sc-cir{width:130px;height:130px;border-radius:50%;margin:0 auto 1.2rem;display:flex;align-items:center;justify-content:center;flex-direction:column;background:conic-gradient(var(--cyan) var(--pct,0%),rgba(255,255,255,.05) var(--pct,0%));position:relative}
+.sc-cir::before{content:'';position:absolute;inset:8px;border-radius:50%;background:#1E293B}
+.sc-cir span{position:relative;z-index:1;font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.9rem;color:var(--cyan)}
+.sc-cir small{position:relative;z-index:1;font-family:'Inter',sans-serif;font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.qr h3{margin-bottom:.4rem}
+.qr p{margin-bottom:1.2rem}
+.qrst{background:rgba(255,255,255,.05);color:var(--text);padding:.65rem 1.5rem;border-radius:10px;font-weight:600;font-size:.88rem;transition:all .3s}
+.qrst:hover{background:rgba(255,255,255,.09);transform:translateY(-2px)}
+.qrst:active{transform:translateY(0) scale(.97)}
+
+/* === QUIZ PARTICLES CANVAS === */
+.q-particles{position:absolute;inset:0;pointer-events:none;z-index:10}
+
+/* === FOOTER === */
+.ft{border-top:1px solid rgba(255,255,255,.04);padding:2.8rem 1.5rem 1.6rem;text-align:center}
+.ft-b{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.02rem;background:linear-gradient(135deg,var(--blue),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.35rem}
+.ft p{font-size:.76rem}
+.ft-l{display:flex;justify-content:center;gap:1.3rem;margin-top:.9rem;flex-wrap:wrap}
+.ft-l a{font-family:'Inter',sans-serif;font-size:.76rem;color:var(--muted);transition:color .3s}
+.ft-l a:hover{color:var(--cyan)}
+
+/* === CLICK BOUNCE === */
+@keyframes clickBounce{0%{transform:scale(1)}30%{transform:scale(.94)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.cb{animation:clickBounce .3s ease}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.07);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.14)}
+
+/* === REDUCED MOTION === */
+@media(prefers-reduced-motion:reduce){
+  .rv,.rv-l,.rv-r,.rv-s{transition:none;opacity:1;transform:none}
+  .fl{animation:none}.gallery>img{transition:none}.card{transition:none}.hero-btn,.interact-btn,.qn,.qrst,.qob{transition:none;transform:none!important}
+  .goal-text-overlay.show,.save-text-overlay.show{animation:none;transform:translate(-50%,-50%) scale(1);opacity:1}
+  .qob.shake,.qob.pulse-glow{animation:none}
+  .cb{animation:none}
+}
+
+/* === MOBILE === */
+@media(max-width:480px){
+  .gk-feat{grid-template-columns:1fr}
+  .shots-g,.gal-g{grid-template-columns:1fr}
+  .gk-stat-row{gap:.8rem}
+  .interact-row{flex-direction:column}
+  .interact-btn{min-width:0}
+  .qc{padding:1.5rem}
+  .goal-canvas-wrap canvas{height:200px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" role="navigation" aria-label="Navegacion principal">
+<div class="nav-in">
+  <a href="#" class="nav-logo" aria-label="Handball Academy">HANDBALL<span> Academy</span></a>
+  <ul class="nav-ul" id="navUl" role="menubar">
+    <li role="none"><a href="#intro" role="menuitem">Inicio</a></li>
+    <li role="none"><a href="#rules" role="menuitem">Reglas</a></li>
+    <li role="none"><a href="#shots" role="menuitem">Lanzamientos</a></li>
+    <li role="none"><a href="#goalkeeper" role="menuitem">Portero</a></li>
+    <li role="none"><a href="#gallery" role="menuitem">Galeria</a></li>
+    <li role="none"><a href="#quiz" role="menuitem">Desafio</a></li>
+  </ul>
+  <button class="ham" id="ham" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero" aria-label="Seccion principal">
+  <div class="hero-cv"><canvas id="hCv"></canvas></div>
+  <div class="hero-gr"></div>
+  <div class="orb fl" style="width:280px;height:280px;background:var(--blue);top:10%;left:-3%;opacity:.22"></div>
+  <div class="orb fl" style="width:200px;height:200px;background:var(--cyan);bottom:16%;right:-2%;opacity:.18;animation-delay:2.2s"></div>
+  <div class="orb fl" style="width:130px;height:130px;background:var(--orange);top:58%;left:7%;opacity:.1;animation-delay:4.5s"></div>
+  <div class="hero-ct">
+    <div class="hero-badge"><i></i> Deporte olímpico de equipo</div>
+    <h1>Descubre el <span class="gt">Balonmano</span></h1>
+    <p class="hero-d">Velocidad, fuerza y estrategia en cada jugada. Explora la esencia de uno de los deportes de equipo mas intensos del mundo.</p>
+    <button class="hero-btn" onclick="document.getElementById('intro').scrollIntoView({behavior:'smooth'})" aria-label="Comenzar a explorar">
+      Comenzar a explorar
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+    <div class="hero-stats" aria-label="Estadisticas del balonmano">
+      <div class="hs"><div class="n">7<span class="a"> vs 7</span></div><div class="l">Jugadores en cancha</div></div>
+      <div class="hs"><div class="n">60<span class="a"> min</span></div><div class="l">Duracion del partido</div></div>
+      <div class="hs"><div class="n">40<span class="a">m</span></div><div class="l">Largo de la cancha</div></div>
+      <div class="hs"><div class="n">3<span class="a">m</span></div><div class="l">Radio del area</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCCION -->
+<section class="sp" id="intro" aria-label="Introduccion al balonmano">
+<div class="intro-g">
+  <div class="intro-vis rv-l" aria-hidden="true">
+    <svg viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="10" width="160" height="260" rx="8" stroke="rgba(6,182,212,.3)" stroke-width="2" fill="rgba(6,182,212,.02)"/>
+      <rect x="50" y="10" width="100" height="40" rx="4" stroke="rgba(6,182,212,.22)" stroke-width="1.5" fill="none"/>
+      <rect x="50" y="230" width="100" height="40" rx="4" stroke="rgba(6,182,212,.22)" stroke-width="1.5" fill="none"/>
+      <circle cx="100" cy="140" r="28" stroke="rgba(6,182,212,.2)" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+      <line x1="100" y1="112" x2="100" y2="50" stroke="rgba(6,182,212,.1)" stroke-width="1" stroke-dasharray="6 4"/>
+      <line x1="100" y1="168" x2="100" y2="230" stroke="rgba(6,182,212,.1)" stroke-width="1" stroke-dasharray="6 4"/>
+      <line x1="80" y1="18" x2="80" y2="30" stroke="var(--orange)" stroke-width="2.5"/>
+      <line x1="120" y1="18" x2="120" y2="30" stroke="var(--orange)" stroke-width="2.5"/>
+      <line x1="80" y1="18" x2="120" y2="18" stroke="var(--orange)" stroke-width="2.5"/>
+      <line x1="80" y1="262" x2="80" y2="250" stroke="var(--orange)" stroke-width="2.5"/>
+      <line x1="120" y1="262" x2="120" y2="250" stroke="var(--orange)" stroke-width="2.5"/>
+      <line x1="80" y1="262" x2="120" y2="262" stroke="var(--orange)" stroke-width="2.5"/>
+      <circle cx="80" cy="78" r="5.5" fill="rgba(37,99,235,.5)"><animate attributeName="cy" values="78;74;78" dur="3s" repeatCount="indefinite"/></circle>
+      <circle cx="120" cy="82" r="5.5" fill="rgba(37,99,235,.5)"><animate attributeName="cy" values="82;86;82" dur="2.6s" repeatCount="indefinite"/></circle>
+      <circle cx="100" cy="98" r="5.5" fill="rgba(37,99,235,.6)"><animate attributeName="cx" values="100;95;100" dur="4s" repeatCount="indefinite"/></circle>
+      <circle cx="74" cy="140" r="5.5" fill="rgba(37,99,235,.4)"><animate attributeName="cy" values="140;136;140" dur="3.4s" repeatCount="indefinite"/></circle>
+      <circle cx="126" cy="138" r="5.5" fill="rgba(37,99,235,.4)"><animate attributeName="cy" values="138;142;138" dur="2.9s" repeatCount="indefinite"/></circle>
+      <circle cx="100" cy="158" r="5.5" fill="rgba(37,99,235,.5)"/>
+      <circle cx="100" cy="25" r="4.5" fill="rgba(249,115,22,.6)"/>
+      <circle cx="88" cy="58" r="4.5" fill="var(--orange)" opacity=".8"><animateMotion dur="3.8s" repeatCount="indefinite" path="M0,0 L12,-22 L22,-10 L12,6 Z"/></circle>
+    </svg>
+  </div>
+  <div class="intro-tx rv-r">
+    <div class="lb">Que es el balonmano</div>
+    <h2>Velocidad, fuerza y <span style="color:var(--cyan)">estrategia</span> en cada jugada</h2>
+    <p>El balonmano es un deporte de equipo donde dos conjuntos de siete jugadores se enfrentan en una cancha rectangular. El objetivo: lanzar el balon dentro de la portería contraria usando exclusivamente las manos.</p>
+    <p>Con mas de 27 millones de jugadores registrados en todo el mundo, es uno de los deportes de equipo mas rapidos y emocionantes que existen.</p>
+    <div class="ihl-list">
+      <div class="ihl"><span class="d b"></span> Partido de dos tiempos de 30 minutos</div>
+      <div class="ihl"><span class="d c"></span> Cancha de 40 x 20 metros</div>
+      <div class="ihl"><span class="d o"></span> Deporte olímpico desde 1972</div>
+      <div class="ihl"><span class="d b"></span> Promedio de 50-60 goles por partido</div>
+      <div class="ihl"><span class="d c"></span> Combina velocidad de transicion con precision tactica</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- REGLAS CLAVE -->
+<section class="sp" id="rules" style="background:rgba(15,23,42,.5)" aria-label="Reglas clave del balonmano">
+<div class="sh rv"><div class="lb">Fundamentos</div><h2>Reglas que debes conocer</h2><p>Las reglas basicas del balonmano son sencillas de entender pero requieren practica para dominarlas a fondo.</p></div>
+<div class="rules-g">
+  <div class="card rv" style="transition-delay:.08s"><div class="ci bl">7</div><h3>Jugadores por equipo</h3><p>Cada equipo tiene 7 jugadores en cancha: 6 de campo y 1 portero. Se permiten sustituciones ilimitadas sin detener el juego.</p></div>
+  <div class="card rv" style="transition-delay:.16s"><div class="ci cy">30</div><h3>Tiempos de juego</h3><p>El partido se divide en dos tiempos de 30 minutos con un descanso de 10. El cronometro se detiene en cada interrupcion.</p></div>
+  <div class="card rv" style="transition-delay:.24s"><div class="ci or">6m</div><h3>Area de porteria</h3><p>Solo el portero puede estar dentro del area de 6 metros. Los jugadores de campo no pueden pisarla ni tocar el balon en el suelo dentro.</p></div>
+  <div class="card rv" style="transition-delay:.32s"><div class="ci bl">3s</div><h3>Regla de los 3 segundos</h3><p>Un jugador puede mantener el balon en sus manos un maximo de 3 segundos antes de pasarlo, lanzarlo o botarlo obligatoriamente.</p></div>
+  <div class="card rv" style="transition-delay:.4s"><div class="ci cy">3p</div><h3>Regla de los 3 pasos</h3><p>Con el balon en las manos, un jugador puede dar un maximo de 3 pasos. Despues debe botar o pasar el balon siquiera una vez.</p></div>
+  <div class="card rv" style="transition-delay:.48s"><div class="ci or">7m</div><h3>Tiro libre y 7 metros</h3><p>Las faltas se sancionan con tiro libre (desde 9m) o lanzamiento de 7 metros para infracciones claras de oportunidad de gol.</p></div>
+</div>
+</section>
+
+<!-- TIPOS DE LANZAMIENTO (IMAGENES REEMPLAZADAS POR SVG DEPORTIVOS) -->
+<section class="sp shots-bg" id="shots" aria-label="Tipos de lanzamiento">
+<div class="sh rv"><div class="lb">Tecnica</div><h2>Tipos de lanzamiento</h2><p>Dominar los diferentes tipos de lanzamiento es esencial para cualquier jugador de balonmano.</p></div>
+<div class="shots-g">
+
+  <!-- 1. LANZAMIENTO EN SALTO -->
+  <div class="shot-c rv" style="transition-delay:.08s">
+    <h3>Lanzamiento en Salto</h3>
+    <p>El jugador salta antes de lanzar, ganando altura y angulo para superar la barrera defensiva.</p>
+    <div class="gallery" aria-label="Lanzamiento en salto">
+      <!-- SVG 1: Preparación del salto, balon en mano -->
+      <div style="width:100%;aspect-ratio:1;background:#0f172a;border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.05)">
+        <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0">
+          <!-- Fondo pista -->
+          <rect width="200" height="200" fill="#1e293b"/>
+          <line x1="0" y1="180" x2="200" y2="180" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+          <!-- Defensor -->
+          <g transform="translate(140,100)"><circle cx="0" cy="0" r="12" fill="#475569"/><line x1="0" y1="12" x2="-10" y2="40" stroke="#475569" stroke-width="4"/><line x1="0" y1="12" x2="10" y2="40" stroke="#475569" stroke-width="4"/><line x1="-8" y1="20" x2="-20" y2="10" stroke="#475569" stroke-width="3"/></g>
+          <!-- Jugador atacante (Salto) -->
+          <g transform="translate(60,80)"><animateTransform attributeName="transform" type="translate" values="60,80; 60,60; 60,80" dur="2s" repeatCount="indefinite"/>
+             <line x1="-8" y1="40" x2="-15" y2="90" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+             <line x1="8" y1="40" x2="15" y2="90" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+             <path d="M-15,40 L10,20 L25,25" stroke="#2563EB" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+             <circle cx="10" cy="15" r="14" fill="#F97316"/>
+             <circle cx="30" cy="10" r="8" fill="#F97316"/>
+          </g>
+          <!-- Portería en fondo -->
+          <line x1="160" y1="20" x2="160" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="180" y1="20" x2="180" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="160" y1="20" x2="180" y2="20" stroke="#06B6D4" stroke-width="3"/>
+        </svg>
+      </div>
+      <!-- SVG 2: Salto maximo, lanzamiento -->
+      <div style="width:100%;aspect-ratio:1;background:#0f172a;border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.05)">
+        <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0">
+          <rect width="200" height="200" fill="#1e293b"/>
+          <line x1="0" y1="180" x2="200" y2="180" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+          <!-- Defensor -->
+          <g transform="translate(140,100)"><circle cx="0" cy="0" r="12" fill="#475569"/><line x1="0" y1="12" x2="-10" y2="40" stroke="#475569" stroke-width="4"/><line x1="0" y1="12" x2="10" y2="40" stroke="#475569" stroke-width="4"/><line x1="-8" y1="20" x2="-20" y2="10" stroke="#475569" stroke-width="3"/></g>
+          <!-- Jugador atacante (Aire) -->
+          <g transform="translate(70,50)">
+             <line x1="-10" y1="50" x2="-20" y2="100" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+             <line x1="10" y1="50" x2="20" y2="90" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+             <path d="M-15,50 L15,25 L40,20" stroke="#2563EB" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+             <circle cx="15" cy="20" r="14" fill="#F97316"/>
+             <!-- Balon lanzado -->
+             <circle cx="50" cy="15" r="8" fill="#F97316"><animate attributeName="cx" values="50;100;150" dur="1s" repeatCount="indefinite"/><animate attributeName="cy" values="15;30;45" dur="1s" repeatCount="indefinite"/></circle>
+          </g>
+          <line x1="160" y1="20" x2="160" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="180" y1="20" x2="180" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="160" y1="20" x2="180" y2="20" stroke="#06B6D4" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. LANZAMIENTO EN SUSPENSIÓN -->
+  <div class="shot-c rv" style="transition-delay:.16s">
+    <h3>Lanzamiento en Suspension</h3>
+    <p>Ejecutado mientras el jugador esta en el aire, cayendo hacia el area. Trayectoria descendente dificil de bloquear.</p>
+    <div class="gallery" aria-label="Lanzamiento en suspension">
+      <div style="width:100%;aspect-ratio:1;background:#0f172a;border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.05)">
+        <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0">
+          <rect width="200" height="200" fill="#1e293b"/>
+          <line x1="0" y1="180" x2="200" y2="180" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+          <!-- Jugador suspendido (Inicio caida) -->
+          <g transform="translate(60,40)">
+             <path d="M-10,60 L5,30 L20,25" stroke="#06B6D4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+             <circle cx="20" cy="25" r="14" fill="#F97316"/>
+             <circle cx="40" cy="20" r="8" fill="#F97316"/>
+          </g>
+          <!-- Portería -->
+          <line x1="140" y1="60" x2="140" y2="120" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="170" y1="60" x2="170" y2="120" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="140" y1="60" x2="170" y2="60" stroke="#06B6D4" stroke-width="3"/>
+        </svg>
+      </div>
+      <div style="width:100%;aspect-ratio:1;background:#0f172a;border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.05)">
+        <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0">
+          <rect width="200" height="200" fill="#1e293b"/>
+          <line x1="0" y1="180" x2="200" y2="180" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+          <!-- Jugador suspendido (Lanzamiento final) -->
+          <g transform="translate(70,60)">
+             <path d="M-10,50 L10,20 L30,15" stroke="#06B6D4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+             <circle cx="10" cy="15" r="14" fill="#F97316"/>
+             <!-- Balon saliendo -->
+             <circle cx="45" cy="10" r="8" fill="#F97316"><animate attributeName="cx" values="45;90;140" dur=".8s" repeatCount="indefinite"/><animate attributeName="cy" values="10;20;30" dur=".8s" repeatCount="indefinite"/></circle>
+          </g>
+          <!-- Portería -->
+          <line x1="140" y1="60" x2="140" y2="120" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="170" y1="60" x2="170" y2="120" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="140" y1="60" x2="170" y2="60" stroke="#06B6D4" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. LANZAMIENTO DE APOYO -->
+  <div class="shot-c rv" style="transition-delay:.24s">
+    <h3>Lanzamiento de Apoyo</h3>
+    <p>Se realiza con un pie apoyado en el suelo. Rapido y preciso, ideal para contraataques.</p>
+    <div class="gallery" aria-label="Lanzamiento de apoyo">
+      <div style="width:100%;aspect-ratio:1;background:#0f172a;border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.05)">
+        <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0">
+          <rect width="200" height="200" fill="#1e293b"/>
+          <line x1="0" y1="180" x2="200" y2="180" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+          <!-- Jugador atacante (Apoyo) -->
+          <g transform="translate(80,120)">
+             <line x1="-10" y1="40" x2="-15" y2="60" stroke="#2563EB" stroke-width="5"/>
+             <line x1="10" y1="40" x2="30" y2="40" stroke="#2563EB" stroke-width="5"/>
+             <path d="M-10,40 L5,10 L25,5" stroke="#2563EB" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+             <circle cx="15" cy="10" r="14" fill="#F97316"/>
+             <circle cx="35" cy="5" r="8" fill="#F97316"/>
+          </g>
+          <!-- Portería -->
+          <line x1="140" y1="20" x2="140" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="180" y1="20" x2="180" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="140" y1="20" x2="180" y2="20" stroke="#06B6D4" stroke-width="3"/>
+        </svg>
+      </div>
+      <div style="width:100%;aspect-ratio:1;background:#0f172a;border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.05)">
+        <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0">
+          <rect width="200" height="200" fill="#1e293b"/>
+          <line x1="0" y1="180" x2="200" y2="180" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+          <!-- Jugador atacante (Disparo) -->
+          <g transform="translate(80,120)">
+             <path d="M-10,40 L10,10 L40,5" stroke="#2563EB" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+             <circle cx="10" cy="10" r="14" fill="#F97316"/>
+             <!-- Balon disparado -->
+             <circle cx="50" cy="0" r="8" fill="#F97316"><animate attributeName="cx" values="50;90;140" dur=".6s" repeatCount="indefinite"/><animate attributeName="cy" values="0;-10;-20" dur=".6s" repeatCount="indefinite"/></circle>
+          </g>
+          <line x1="140" y1="20" x2="140" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="180" y1="20" x2="180" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="140" y1="20" x2="180" y2="20" stroke="#06B6D4" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. LANZAMIENTO DE CADERA -->
+  <div class="shot-c rv" style="transition-delay:.32s">
+    <h3>Lanzamiento de Cadera</h3>
+    <p>La fuerza viene del giro de cadera. Efectivo en espacios reducidos con trayectoria inesperada.</p>
+    <div class="gallery" aria-label="Lanzamiento de cadera">
+      <div style="width:100%;aspect-ratio:1;background:#0f172a;border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.05)">
+        <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0">
+          <rect width="200" height="200" fill="#1e293b"/>
+          <line x1="0" y1="180" x2="200" y2="180" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+          <!-- Jugador atacante (Giro) -->
+          <g transform="translate(80,120)">
+             <path d="M-10,40 L10,10 L25,15" stroke="#F97316" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+             <circle cx="10" cy="10" r="14" fill="#F97316"/>
+             <circle cx="30" cy="10" r="8" fill="#F97316"/>
+          </g>
+          <!-- Defensor cercano -->
+          <g transform="translate(120,100)"><circle cx="0" cy="0" r="12" fill="#475569"/><line x1="0" y1="12" x2="-10" y2="40" stroke="#475569" stroke-width="4"/><line x1="0" y1="12" x2="10" y2="40" stroke="#475569" stroke-width="4"/></g>
+          <!-- Portería -->
+          <line x1="140" y1="20" x2="140" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="180" y1="20" x2="180" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="140" y1="20" x2="180" y2="20" stroke="#06B6D4" stroke-width="3"/>
+        </svg>
+      </div>
+      <div style="width:100%;aspect-ratio:1;background:#0f172a;border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.05)">
+        <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0">
+          <rect width="200" height="200" fill="#1e293b"/>
+          <line x1="0" y1="180" x2="200" y2="180" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+          <!-- Jugador atacante (Giro + Lanzamiento) -->
+          <g transform="translate(80,120)">
+             <path d="M-10,40 L10,10 L35,10" stroke="#F97316" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+             <circle cx="10" cy="10" r="14" fill="#F97316"/>
+             <!-- Balon curvo -->
+             <circle cx="45" cy="5" r="8" fill="#F97316"><animate attributeName="cx" values="45;90;140" dur=".7s" repeatCount="indefinite"/><animate attributeName="cy" values="5;-5;-15" dur=".7s" repeatCount="indefinite"/></circle>
+          </g>
+          <g transform="translate(120,100)"><circle cx="0" cy="0" r="12" fill="#475569"/><line x1="0" y1="12" x2="-10" y2="40" stroke="#475569" stroke-width="4"/><line x1="0" y1="12" x2="10" y2="40" stroke="#475569" stroke-width="4"/></g>
+          <line x1="140" y1="20" x2="140" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="180" y1="20" x2="180" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="140" y1="20" x2="180" y2="20" stroke="#06B6D4" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- PORTERO -->
+<section class="sp gk-bg" id="goalkeeper" aria-label="Seccion del portero">
+<div class="sh rv"><div class="lb">El muro</div><h2>El portero en balonmano</h2><p>La posicion mas exigente y espectacular del juego. Reflejos, valentia y lectura tactica en cada segundo.</p></div>
+<div class="gk-lay">
+  <div class="gk-vis rv-l" aria-hidden="true">
+    <svg viewBox="0 0 320 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="80" y1="40" x2="80" y2="180" stroke="rgba(249,115,22,.5)" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="240" y1="40" x2="240" y2="180" stroke="rgba(249,115,22,.5)" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="80" y1="40" x2="240" y2="40" stroke="rgba(249,115,22,.5)" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="80" y1="80" x2="240" y2="80" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+      <line x1="80" y1="120" x2="240" y2="120" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+      <line x1="80" y1="150" x2="240" y2="150" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+      <line x1="120" y1="40" x2="120" y2="180" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+      <line x1="160" y1="40" x2="160" y2="180" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+      <line x1="200" y1="40" x2="200" y2="180" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+      <line x1="40" y1="380" x2="280" y2="380" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+      <rect x="40" y="380" width="240" height="40" fill="rgba(37,99,235,.03)"/>
+      <path d="M60 380 A90 90 0 0 1 260 380" stroke="rgba(255,255,255,.08)" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0,0;12,0;-8,0;5,0;0,0" dur="4s" repeatCount="indefinite"/>
+        <line x1="155" y1="330" x2="148" y2="365" stroke="rgba(249,115,22,.6)" stroke-width="4" stroke-linecap="round"/>
+        <line x1="165" y1="330" x2="172" y2="365" stroke="rgba(249,115,22,.6)" stroke-width="4" stroke-linecap="round"/>
+        <rect x="148" y="270" width="24" height="62" rx="8" fill="rgba(249,115,22,.7)"/>
+        <circle cx="160" cy="255" r="16" fill="rgba(249,115,22,.75)"/>
+        <line x1="148" y1="282" x2="115" y2="260" stroke="rgba(249,115,22,.6)" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="115" y1="260" x2="105" y2="240" stroke="rgba(249,115,22,.6)" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="172" y1="282" x2="205" y2="260" stroke="rgba(249,115,22,.6)" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="205" y1="260" x2="215" y2="240" stroke="rgba(249,115,22,.6)" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+      <circle r="8" fill="var(--orange)" opacity=".7"><animateMotion dur="2.5s" repeatCount="indefinite" path="M160,10 L140,100 L130,180"/><animate attributeName="opacity" values="0;.8;.8;0" dur="2.5s" repeatCount="indefinite"/></circle>
+      <circle r="8" fill="var(--orange)" opacity=".7"><animateMotion dur="3.2s" repeatCount="indefinite" path="M160,10 L190,90 L210,170" begin="1.2s"/><animate attributeName="opacity" values="0;.8;.8;0" dur="3.2s" repeatCount="indefinite" begin="1.2s"/></circle>
+      <ellipse cx="160" cy="375" rx="30" ry="5" fill="rgba(249,115,22,.06)"/>
+    </svg>
+  </div>
+  <div class="rv-r">
+    <p>El portero de balonmano es unico: puede usar cualquier parte de su cuerpo dentro del area de 6 metros para detener los lanzamientos. Su rol va mucho mas alla de atajar, participando activamente en el inicio del contraataque.</p>
+    <div class="gk-feat">
+      <div class="gf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Reflejos rapidos</div>
+      <div class="gf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Lectura de juego</div>
+      <div class="gf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> Comunicacion defensiva</div>
+      <div class="gf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Inicio de contraataque</div>
+      <div class="gf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 0 0-8 0v2"/></svg> Dominio del area</div>
+      <div class="gf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> Anticipacion visual</div>
+    </div>
+    <div class="gk-stat-row">
+      <div class="gk-stat"><div class="val">6m</div><div class="txt">Radio de dominio</div></div>
+      <div class="gk-stat"><div class="val">3m</div><div class="txt">Ancho de porteria</div></div>
+      <div class="gk-stat"><div class="val">2m</div><div class="txt">Alto de porteria</div></div>
+    </div>
+    <div class="interact-row">
+      <button class="interact-btn goal-btn" id="goalBtn" aria-label="Simular gol">GOOOL!</button>
+      <button class="interact-btn save-btn" id="saveBtn" aria-label="Simular atajada">ATAJAR!</button>
+    </div>
+    <div class="goal-canvas-wrap">
+      <canvas id="goalCv"></canvas>
+      <div class="goal-text-overlay" id="goalText">GOOOOL</div>
+      <div class="save-text-overlay" id="saveText">ATAJADA</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- GALERIA INTERACTIVA (IMAGENES REEMPLAZADAS POR SVG DEPORTIVOS) -->
+<section class="sp gal-bg" id="gallery" aria-label="Galeria interactiva de lanzamientos">
+<div class="sh rv"><div class="lb">Momentos clave</div><h2>La esencia del lanzamiento</h2><p>Pasa el cursor sobre las imagenes para descubrir la accion detras de cada tipo de lanzamiento.</p></div>
+<div class="gal-g">
+
+  <!-- 1. LANZAMIENTO EN SALTO -->
+  <div class="gal-i rv" style="transition-delay:.08s">
+    <h3>Lanzamiento en Salto</h3>
+    <p>La potencia vertical se convierte en precision. El jugador se eleva sobre la barrera buscando el angulo perfecto.</p>
+    <div class="gallery" aria-label="Lanzamiento en salto">
+      <!-- SVG 1 -->
+      <div style="width:100%;aspect-ratio:1;background:#0f172a;border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.05)">
+        <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0">
+          <rect width="200" height="200" fill="#1e293b"/>
+          <line x1="0" y1="180" x2="200" y2="180" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+          <!-- Defensor -->
+          <g transform="translate(140,100)"><circle cx="0" cy="0" r="12" fill="#475569"/><line x1="0" y1="12" x2="-10" y2="40" stroke="#475569" stroke-width="4"/><line x1="0" y1="12" x2="10" y2="40" stroke="#475569" stroke-width="4"/><line x1="-8" y1="20" x2="-20" y2="10" stroke="#475569" stroke-width="3"/></g>
+          <!-- Jugador atacante -->
+          <g transform="translate(60,80)"><animateTransform attributeName="transform" type="translate" values="60,80; 60,60; 60,80" dur="2s" repeatCount="indefinite"/>
+             <line x1="-8" y1="40" x2="-15" y2="90" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+             <line x1="8" y1="40" x2="15" y2="90" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+             <path d="M-15,40 L10,20 L25,25" stroke="#2563EB" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+             <circle cx="10" cy="15" r="14" fill="#F97316"/>
+             <circle cx="30" cy="10" r="8" fill="#F97316"/>
+          </g>
+          <line x1="160" y1="20" x2="160" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="180" y1="20" x2="180" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="160" y1="20" x2="180" y2="20" stroke="#06B6D4" stroke-width="3"/>
+        </svg>
+      </div>
+      <!-- SVG 2 -->
+      <div style="width:100%;aspect-ratio:1;background:#0f172a;border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.05)">
+        <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0">
+          <rect width="200" height="200" fill="#1e293b"/>
+          <line x1="0" y1="180" x2="200" y2="180" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+          <g transform="translate(140,100)"><circle cx="0" cy="0" r="12" fill="#475569"/><line x1="0" y1="12" x2="-10" y2="40" stroke="#475569" stroke-width="4"/><line x1="0" y1="12" x2="10" y2="40" stroke="#475569" stroke-width="4"/><line x1="-8" y1="20" x2="-20" y2="10" stroke="#475569" stroke-width="3"/></g>
+          <g transform="translate(70,50)">
+             <line x1="-10" y1="50" x2="-20" y2="100" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+             <line x1="10" y1="50" x2="20" y2="90" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+             <path d="M-15,50 L15,25 L40,20" stroke="#2563EB" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+             <circle cx="15" cy="20" r="14" fill="#F97316"/>
+             <circle cx="50" cy="15" r="8" fill="#F97316"><animate attributeName="cx" values="50;100;150" dur="1s" repeatCount="indefinite"/><animate attributeName="cy" values="15;30;45" dur="1s" repeatCount="indefinite"/></circle>
+          </g>
+          <line x1="160" y1="20" x2="160" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="180" y1="20" x2="180" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="160" y1="20" x2="180" y2="20" stroke="#06B6D4" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. LANZAMIENTO EN SUSPENSIÓN -->
+  <div class="gal-i rv" style="transition-delay:.16s">
+    <h3>Lanzamiento en Suspension</h3>
+    <p>Cuerpo en el aire, brazo listo, portero sin tiempo. La suspension es arma letal en espacios cortos.</p>
+    <div class="gallery" aria-label="Lanzamiento en suspension">
+      <div style="width:100%;aspect-ratio:1;background:#0f172a;border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.05)">
+        <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0">
+          <rect width="200" height="200" fill="#1e293b"/>
+          <line x1="0" y1="180" x2="200" y2="180" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+          <g transform="translate(60,40)">
+             <path d="M-10,60 L5,30 L20,25" stroke="#06B6D4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+             <circle cx="20" cy="25" r="14" fill="#F97316"/>
+             <circle cx="40" cy="20" r="8" fill="#F97316"/>
+          </g>
+          <line x1="140" y1="60" x2="140" y2="120" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="170" y1="60" x2="170" y2="120" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="140" y1="60" x2="170" y2="60" stroke="#06B6D4" stroke-width="3"/>
+        </svg>
+      </div>
+      <div style="width:100%;aspect-ratio:1;background:#0f172a;border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.05)">
+        <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0">
+          <rect width="200" height="200" fill="#1e293b"/>
+          <line x1="0" y1="180" x2="200" y2="180" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+          <g transform="translate(70,60)">
+             <path d="M-10,50 L10,20 L30,15" stroke="#06B6D4" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+             <circle cx="10" cy="15" r="14" fill="#F97316"/>
+             <circle cx="45" cy="10" r="8" fill="#F97316"><animate attributeName="cx" values="45;90;140" dur=".8s" repeatCount="indefinite"/><animate attributeName="cy" values="10;20;30" dur=".8s" repeatCount="indefinite"/></circle>
+          </g>
+          <line x1="140" y1="60" x2="140" y2="120" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="170" y1="60" x2="170" y2="120" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="140" y1="60" x2="170" y2="60" stroke="#06B6D4" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. LANZAMIENTO DE APOYO -->
+  <div class="gal-i rv" style="transition-delay:.24s">
+    <h3>Lanzamiento de Apoyo</h3>
+    <p>Rapidez pura. Un pie firme, el brazo ejecuta el disparo en fracciones de segundo.</p>
+    <div class="gallery" aria-label="Lanzamiento de apoyo">
+      <div style="width:100%;aspect-ratio:1;background:#0f172a;border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.05)">
+        <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0">
+          <rect width="200" height="200" fill="#1e293b"/>
+          <line x1="0" y1="180" x2="200" y2="180" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+          <g transform="translate(80,120)">
+             <line x1="-10" y1="40" x2="-15" y2="60" stroke="#2563EB" stroke-width="5"/>
+             <line x1="10" y1="40" x2="30" y2="40" stroke="#2563EB" stroke-width="5"/>
+             <path d="M-10,40 L5,10 L25,5" stroke="#2563EB" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+             <circle cx="15" cy="10" r="14" fill="#F97316"/>
+             <circle cx="35" cy="5" r="8" fill="#F97316"/>
+          </g>
+          <line x1="140" y1="20" x2="140" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="180" y1="20" x2="180" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="140" y1="20" x2="180" y2="20" stroke="#06B6D4" stroke-width="3"/>
+        </svg>
+      </div>
+      <div style="width:100%;aspect-ratio:1;background:#0f172a;border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.05)">
+        <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0">
+          <rect width="200" height="200" fill="#1e293b"/>
+          <line x1="0" y1="180" x2="200" y2="180" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+          <g transform="translate(80,120)">
+             <path d="M-10,40 L10,10 L40,5" stroke="#2563EB" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+             <circle cx="10" cy="10" r="14" fill="#F97316"/>
+             <circle cx="50" cy="0" r="8" fill="#F97316"><animate attributeName="cx" values="50;90;140" dur=".6s" repeatCount="indefinite"/><animate attributeName="cy" values="0;-10;-20" dur=".6s" repeatCount="indefinite"/></circle>
+          </g>
+          <line x1="140" y1="20" x2="140" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="180" y1="20" x2="180" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="140" y1="20" x2="180" y2="20" stroke="#06B6D4" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. LANZAMIENTO DE CADERA -->
+  <div class="gal-i rv" style="transition-delay:.32s">
+    <h3>Lanzamiento de Cadera</h3>
+    <p>Giro explosive que genera trayectoria impredecible. Sorprende al portero en espacios reducidos.</p>
+    <div class="gallery" aria-label="Lanzamiento de cadera">
+      <div style="width:100%;aspect-ratio:1;background:#0f172a;border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.05)">
+        <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0">
+          <rect width="200" height="200" fill="#1e293b"/>
+          <line x1="0" y1="180" x2="200" y2="180" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+          <g transform="translate(80,120)">
+             <path d="M-10,40 L10,10 L25,15" stroke="#F97316" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+             <circle cx="10" cy="10" r="14" fill="#F97316"/>
+             <circle cx="30" cy="10" r="8" fill="#F97316"/>
+          </g>
+          <g transform="translate(120,100)"><circle cx="0" cy="0" r="12" fill="#475569"/><line x1="0" y1="12" x2="-10" y2="40" stroke="#475569" stroke-width="4"/><line x1="0" y1="12" x2="10" y2="40" stroke="#475569" stroke-width="4"/></g>
+          <line x1="140" y1="20" x2="140" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="180" y1="20" x2="180" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="140" y1="20" x2="180" y2="20" stroke="#06B6D4" stroke-width="3"/>
+        </svg>
+      </div>
+      <div style="width:100%;aspect-ratio:1;background:#0f172a;border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.05)">
+        <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:0;left:0">
+          <rect width="200" height="200" fill="#1e293b"/>
+          <line x1="0" y1="180" x2="200" y2="180" stroke="rgba(255,255,255,.1)" stroke-width="2"/>
+          <g transform="translate(80,120)">
+             <path d="M-10,40 L10,10 L35,10" stroke="#F97316" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+             <circle cx="10" cy="10" r="14" fill="#F97316"/>
+             <circle cx="45" cy="5" r="8" fill="#F97316"><animate attributeName="cx" values="45;90;140" dur=".7s" repeatCount="indefinite"/><animate attributeName="cy" values="5;-5;-15" dur=".7s" repeatCount="indefinite"/></circle>
+          </g>
+          <g transform="translate(120,100)"><circle cx="0" cy="0" r="12" fill="#475569"/><line x1="0" y1="12" x2="-10" y2="40" stroke="#475569" stroke-width="4"/><line x1="0" y1="12" x2="10" y2="40" stroke="#475569" stroke-width="4"/></g>
+          <line x1="140" y1="20" x2="140" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="180" y1="20" x2="180" y2="80" stroke="#06B6D4" stroke-width="3"/>
+          <line x1="140" y1="20" x2="180" y2="20" stroke="#06B6D4" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- QUIZ -->
+<section class="sp quiz-bg" id="quiz" aria-label="Desafio de balonmano">
+<div class="sh rv"><div class="lb">Pon a prueba tu conocimiento</div><h2>Desafio de Balonmano</h2><p>Responde correctamente y demuestra cuanto sabes sobre este deporte.</p></div>
+<div class="quiz-ct rv-s">
+  <div class="qpt"><span id="qStep">Pregunta 1 de 6</span><span id="qScT">Puntaje: 0</span></div>
+  <div class="qpb"><div class="qpf" id="qPF"></div></div>
+  <div class="qc" id="qCard">
+    <canvas class="q-particles" id="qPartCv"></canvas>
+    <div class="qq" id="qQ"></div>
+    <div class="qo" id="qOpts"></div>
+    <button class="qn" id="qNxt" aria-label="Siguiente pregunta">Siguiente</button>
+    <div class="qr" id="qRes" style="display:none">
+      <div class="sc-cir" id="scCir" style="--pct:0%"><span id="fSc">0</span><small>puntos</small></div>
+      <h3 id="rTit">Resultado</h3>
+      <p id="rMsg">Mensaje</p>
+      <button class="qrst" id="qRst" aria-label="Reiniciar quiz">Intentar otra vez</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ft" role="contentinfo">
+  <div class="ft-b">HANDBALL Academy</div>
+  <p>Proyecto educativo sobre balonmano para jovenes deportistas.</p>
+  <div class="ft-l">
+    <a href="#intro">Introduccion</a><a href="#rules">Reglas</a><a href="#shots">Lanzamientos</a><a href="#goalkeeper">Portero</a><a href="#gallery">Galeria</a><a href="#quiz">Desafio</a>
+  </div>
+  <p style="margin-top:1.3rem;font-size:.68rem;opacity:.35">Handball Academy 2025. Contenido con fines educativos.</p>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ================================================================
+   AUDIO ENGINE — Web Audio API, sonidos sintetizados deportivos
+   ================================================================ */
+var AE={
+  cx:null,
+  init:function(){if(!this.cx)this.cx=new(window.AudioContext||window.webkitAudioContext)();if(this.cx.state==='suspended')this.cx.resume();},
+  ok:function(){
+    this.init();var c=this.cx,n=c.currentTime;
+    [523,659].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.12,n+i*.1);g.gain.exponentialRampToValueAtTime(.001,n+i*.1+.28);o.connect(g);g.connect(c.destination);o.start(n+i*.1);o.stop(n+i*.1+.28);});
+  },
+  no:function(){
+    this.init();var c=this.cx,n=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.value=170;g.gain.setValueAtTime(.08,n);g.gain.exponentialRampToValueAtTime(.001,n+.2);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+.2);
+  },
+  goal:function(){
+    this.init();var c=this.cx,n=c.currentTime;
+    [440,554,659,880].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.1,n+i*.07);g.gain.exponentialRampToValueAtTime(.001,n+i*.07+.32);o.connect(g);g.connect(c.destination);o.start(n+i*.07);o.stop(n+i*.07+.32);});
+  },
+  save:function(){
+    this.init();var c=this.cx,n=c.currentTime,o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=340;o2.type='sine';o2.frequency.value=680;g.gain.setValueAtTime(.09,n);g.gain.exponentialRampToValueAtTime(.001,n+.16);o.connect(g);o2.connect(g);g.connect(c.destination);o.start(n);o2.start(n);o.stop(n+.16);o2.stop(n+.16);
+  },
+  click:function(){
+    this.init();var c=this.cx,n=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=800;g.gain.setValueAtTime(.04,n);g.gain.exponentialRampToValueAtTime(.001,n+.06);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+.06);
+  }
+};
+
+/* ================================================================
+   HERO PARTICLES — Canvas interactivo
+   ================================================================ */
+(function(){
+  var cv=document.getElementById('hCv');if(!cv)return;
+  var cx=cv.getContext('2d'),w,h,ps=[],mx={x:-999,y:-999};
+  function rs(){w=cv.width=cv.offsetWidth;h=cv.height=cv.offsetHeight;}
+  rs();window.addEventListener('resize',rs);
+  for(var i=0;i<50;i++)ps.push({x:Math.random()*2000,y:Math.random()*1200,vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.32,r:Math.random()*1.6+.7,col:Math.random()>.7?'rgba(6,182,212,':'rgba(37,99,235,',a:Math.random()*.22+.06});
+  cv.parentElement.addEventListener('mousemove',function(e){var r=cv.getBoundingClientRect();mx.x=e.clientX-r.left;mx.y=e.clientY-r.top;});
+  cv.parentElement.addEventListener('mouseleave',function(){mx.x=-999;mx.y=-999;});
+  function d(){
+    cx.clearRect(0,0,w,h);
+    for(var i=0;i<ps.length;i++){
+      var p=ps[i];p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;
+      var dx=mx.x-p.x,dy=mx.y-p.y,dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<130){var f=(130-dist)/130;p.x-=dx*f*.016;p.y-=dy*f*.016;}
+      cx.beginPath();cx.arc(p.x,p.y,Math.max(.5,p.r),0,Math.PI*2);cx.fillStyle=p.col+p.a+')';cx.fill();
+    }
+    for(var i=0;i<ps.length;i++)for(var j=i+1;j<ps.length;j++){
+      var dx=ps[i].x-ps[j].x,dy=ps[i].y-ps[j].y,dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<105){cx.beginPath();cx.moveTo(ps[i].x,ps[i].y);cx.lineTo(ps[j].x,ps[j].y);cx.strokeStyle='rgba(37,99,235,'+(1-dist/105)*.06+')';cx.lineWidth=.5;cx.stroke();}
+    }
+    requestAnimationFrame(d);
+  }
+  d();
+})();
+
+/* ================================================================
+   SCROLL REVEAL
+   ================================================================ */
+var ro=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target);}});
+},{threshold:.1,rootMargin:'0px 0px -25px 0px'});
+document.querySelectorAll('.rv,.rv-l,.rv-r,.rv-s').forEach(function(el){ro.observe(el);});
+
+/* ================================================================
+   HAMBURGER NAV
+   ================================================================ */
+var ham=document.getElementById('ham'),nu=document.getElementById('navUl');
+ham.addEventListener('click',function(){ham.classList.toggle('on');nu.classList.toggle('open');ham.setAttribute('aria-expanded',ham.classList.contains('on'));AE.click();});
+nu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){ham.classList.remove('on');nu.classList.remove('open');ham.setAttribute('aria-expanded','false');});});
+
+/* ================================================================
+   CARD GLOW FOLLOW
+   ================================================================ */
+document.querySelectorAll('.card').forEach(function(c){
+  c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');});
+});
+
+/* ================================================================
+   CLICK BOUNCE en botones principales
+   ================================================================ */
+document.querySelectorAll('.hero-btn,.interact-btn,.qn,.qrst').forEach(function(b){
+  b.addEventListener('click',function(){b.classList.remove('cb');void b.offsetWidth;b.classList.add('cb');});
+});
+
+/* ================================================================
+   NAVBAR SCROLL
+   ================================================================ */
+var nb=document.querySelector('.nav');
+window.addEventListener('scroll',function(){nb.style.background=window.scrollY>70?'rgba(15,23,42,.95)':'rgba(15,23,42,.72)';},{passive:true});
+
+/* ================================================================
+   SMOOTH SCROLL
+   ================================================================ */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});});
+
+/* ================================================================
+   GOAL / SAVE CANVAS — Animacion de porteria con balon
+   ================================================================ */
+(function(){
+  var cv=document.getElementById('goalCv'),wrap=cv.parentElement;
+  var goalText=document.getElementById('goalText'),saveText=document.getElementById('saveText');
+  var goalBtn=document.getElementById('goalBtn'),saveBtn=document.getElementById('saveBtn');
+  if(!cv||!wrap)return;
+  var cx=cv.getContext('2d'),W,H;
+  var animating=false,ballX,ballY,ballTargetX,ballTargetY,ballStartX,ballStartY,ballProgress;
+  var goalShake=0,saveMove=0,particles=[];
+
+  function rs(){
+    var r=wrap.getBoundingClientRect();
+    W=cv.width=r.width;H=cv.height=r.height;
+    drawStatic();
+  }
+  rs();window.addEventListener('resize',rs);
+
+  function drawStatic(){
+    cx.clearRect(0,0,W,H);
+    var bg=cx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,'#0b1120');bg.addColorStop(1,'#111b30');
+    cx.fillStyle=bg;cx.fillRect(0,0,W,H);
+    drawGoal(0);
+    drawKeeper(0);
+  }
+
+  function drawGoal(shake){
+    var sx=shake||0;
+    var gw=W*.52,gh=H*.7,gx=(W-gw)/2,gy=(H-gh)/2;
+    cx.shadowColor='rgba(249,115,22,.15)';cx.shadowBlur=20;
+    cx.strokeStyle='rgba(249,115,22,.5)';cx.lineWidth=4;cx.lineCap='round';
+    cx.beginPath();cx.moveTo(gx+sx,gy);cx.lineTo(gx+sx,gy+gh);cx.stroke();
+    cx.beginPath();cx.moveTo(gx+gw+sx,gy);cx.lineTo(gx+gw+sx,gy+gh);cx.stroke();
+    cx.beginPath();cx.moveTo(gx+sx,gy);cx.lineTo(gx+gw+sx,gy);cx.stroke();
+    cx.shadowBlur=0;
+    cx.strokeStyle='rgba(255,255,255,.03)';cx.lineWidth=1;
+    for(var i=0;i<=5;i++){var lx=gx+(gw/5)*i;cx.beginPath();cx.moveTo(lx+sx,gy);cx.lineTo(lx+sx,gy+gh);cx.stroke();}
+    for(var i=0;i<=6;i++){var ly=gy+(gh/6)*i;cx.beginPath();cx.moveTo(gx+sx,ly);cx.lineTo(gx+gw+sx,ly);cx.stroke();}
+  }
+
+  function drawKeeper(move){
+    var gw=W*.52,gh=H*.7,gx=(W-gw)/2,gy=(H-gh)/2;
+    var kx=W/2+(move||0),ky=gy+gh-40;
+    cx.fillStyle='rgba(249,115,22,.06)';cx.beginPath();cx.ellipse(kx,ky+32,18,5,0,0,Math.PI*2);cx.fill();
+    cx.fillStyle='rgba(249,115,22,.7)';cx.beginPath();cx.ellipse(kx,ky-10,8,20,0,0,Math.PI*2);cx.fill();
+    cx.beginPath();cx.arc(kx,ky-35,7,0,Math.PI*2);cx.fill();
+    cx.strokeStyle='rgba(249,115,22,.55)';cx.lineWidth=3;cx.lineCap='round';
+    cx.beginPath();cx.moveTo(kx-8,ky-18);cx.lineTo(kx-22,ky-28);cx.stroke();
+    cx.beginPath();cx.moveTo(kx+8,ky-18);cx.lineTo(kx+22,ky-28);cx.stroke();
+    cx.beginPath();cx.moveTo(kx-4,ky+10);cx.lineTo(kx-8,ky+28);cx.stroke();
+    cx.beginPath();cx.moveTo(kx+4,ky+10);cx.lineTo(kx+8,ky+28);cx.stroke();
+  }
+
+  function drawBall(x,y){
+    cx.fillStyle='rgba(249,115,22,.08)';cx.beginPath();cx.arc(x,y,14,0,Math.PI*2);cx.fill();
+    cx.fillStyle='#F97316';cx.beginPath();cx.arc(x,y,9,0,Math.PI*2);cx.fill();
+    cx.strokeStyle='rgba(0,0,0,.2)';cx.lineWidth=1;cx.beginPath();cx.moveTo(x-5,y);cx.lineTo(x+5,y);cx.stroke();
+    cx.beginPath();cx.arc(x,y,9,0,Math.PI*2);cx.stroke();
+  }
+
+  function drawParticles(){
+    for(var i=particles.length-1;i>=0;i--){
+      var p=particles[i];
+      p.x+=p.vx;p.y+=p.vy;p.vy+=.15;p.life-=.02;
+      if(p.life<=0){particles.splice(i,1);continue;}
+      cx.globalAlpha=p.life;cx.fillStyle=p.col;
+      cx.beginPath();cx.arc(p.x,p.y,Math.max(.5,p.r*p.life),0,Math.PI*2);cx.fill();
+    }
+    cx.globalAlpha=1;
+  }
+
+  function spawnParticles(x,y,col,count){
+    for(var i=0;i<count;i++){
+      particles.push({x:x,y:y,vx:(Math.random()-.5)*8,vy:(Math.random()-.5)*8-3,r:Math.random()*3+1.5,life:1,col:col});
+    }
+  }
+
+  function animateGoal(){
+    if(animating)return;animating=true;
+    var gw=W*.52,gh=H*.7,gx=(W-gw)/2,gy=(H-gh)/2;
+    ballStartX=W/2;ballStartY=gy-40;
+    ballTargetX=W/2;ballTargetY=gy+gh/2;
+    ballX=ballStartX;ballY=ballStartY;ballProgress=0;
+    goalShake=0;particles=[];
+    var dur=600,st=null;
+    function frame(now){
+      if(!st)st=now;
+      ballProgress=Math.min(1,(now-st)/dur);
+      var t=1-Math.pow(1-ballProgress,3);
+      ballX=ballStartX+(ballTargetX-ballStartX)*t;
+      ballY=ballStartY+(ballTargetY-ballStartY)*t;
+      goalShake=ballProgress<.8?Math.sin(ballProgress*40)*2*(1-ballProgress):0;
+      cx.clearRect(0,0,W,H);
+      var bg=cx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0b1120');bg.addColorStop(1,'#111b30');cx.fillStyle=bg;cx.fillRect(0,0,W,H);
+      drawGoal(goalShake);
+      drawKeeper(0);
+      drawBall(ballX,ballY);
+      drawParticles();
+      if(ballProgress>=1){
+        spawnParticles(ballX,ballY,'rgba(249,115,22,.8)',25);
+        goalText.classList.add('show');
+        var pt2=performance.now();
+        function fadeOut(now2){
+          drawParticles();
+          if(now2-pt2<1200)requestAnimationFrame(fadeOut);
+          else{goalText.classList.remove('show');animating=false;drawStatic();}
+        }
+        requestAnimationFrame(fadeOut);
+      }else{requestAnimationFrame(frame);}
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function animateSave(){
+    if(animating)return;animating=true;
+    var gw=W*.52,gh=H*.7,gx=(W-gw)/2,gy=(H-gh)/2;
+    ballStartX=W/2;ballStartY=gy-40;
+    ballTargetX=W/2+gw*.3;ballTargetY=gy+gh*.4;
+    ballX=ballStartX;ballY=ballStartY;ballProgress=0;
+    saveMove=0;particles=[];
+    var dur=650,st=null;
+    function frame(now){
+      if(!st)st=now;
+      ballProgress=Math.min(1,(now-st)/dur);
+      var t=1-Math.pow(1-ballProgress,3);
+      ballX=ballStartX+(ballTargetX-ballStartX)*t;
+      ballY=ballStartY+(ballTargetY-ballStartY)*t;
+      var keeperTarget=ballProgress<.6?(ballProgress/.6)*gw*.35:gw*.35;
+      saveMove+=(keeperTarget-saveMove)*.15;
+      cx.clearRect(0,0,W,H);
+      var bg=cx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0b1120');bg.addColorStop(1,'#111b30');cx.fillStyle=bg;cx.fillRect(0,0,W,H);
+      drawGoal(0);
+      drawKeeper(saveMove);
+      drawBall(ballX,ballY);
+      drawParticles();
+      if(ballProgress>=1){
+        spawnParticles(ballX,ballY,'rgba(6,182,212,.8)',20);
+        saveText.classList.add('show');
+        var pt2=performance.now();
+        function fadeOut(now2){
+          drawParticles();
+          if(now2-pt2<1000)requestAnimationFrame(fadeOut);
+          else{saveText.classList.remove('show');animating=false;drawStatic();}
+        }
+        requestAnimationFrame(fadeOut);
+      }else{requestAnimationFrame(frame);}
+    }
+    requestAnimationFrame(frame);
+  }
+
+  goalBtn.addEventListener('click',function(){AE.goal();animateGoal();});
+  saveBtn.addEventListener('click',function(){AE.save();animateSave();});
+  drawStatic();
+})();
+
+/* ================================================================
+   QUIZ PARTICLES — Canvas superpuesto para particulas de acierto
+   ================================================================ */
+var qPartCv=document.getElementById('qPartCv'),qPartCx=qPartCv?qPartCv.getContext('2d'):null,qParticles=[];
+function resizeQPart(){
+  if(!qPartCv)return;
+  var r=qPartCv.parentElement.getBoundingClientRect();
+  qPartCv.width=r.width;qPartCv.height=r.height;
+}
+resizeQPart();window.addEventListener('resize',resizeQPart);
+function spawnQuizParticles(color,count){
+  if(!qPartCv)return;
+  resizeQPart();
+  var cw=qPartCv.width,ch=qPartCv.height;
+  for(var i=0;i<count;i++){
+    qParticles.push({x:cw/2,y:ch/2,vx:(Math.random()-.5)*10,vy:(Math.random()-.5)*10-2,r:Math.random()*3+1.5,life:1,col:color});
+  }
+  if(!qPartRunning)animateQPart();
+}
+var qPartRunning=false;
+function animateQPart(){
+  qPartRunning=true;
+  qPartCx.clearRect(0,0,qPartCv.width,qPartCv.height);
+  for(var i=qParticles.length-1;i>=0;i--){
+    var p=qParticles[i];
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.life-=.018;
+    if(p.life<=0){qParticles.splice(i,1);continue;}
+    qPartCx.globalAlpha=p.life;qPartCx.fillStyle=p.col;
+    qPartCx.beginPath();qPartCx.arc(p.x,p.y,Math.max(.5,p.r*p.life),0,Math.PI*2);qPartCx.fill();
+  }
+  qPartCx.globalAlpha=1;
+  if(qParticles.length>0)requestAnimationFrame(animateQPart);
+  else qPartRunning=false;
+}
+
+/* ================================================================
+   QUIZ LOGICA
+   ================================================================ */
+var QD=[
+  {q:'Cuantos jugadores por equipo hay en cancha durante un partido de balonmano?',o:['5 jugadores','6 jugadores','7 jugadores','9 jugadores'],c:2},
+  {q:'Cuanto dura cada tiempo de un partido de balonmano?',o:['20 minutos','25 minutos','30 minutos','45 minutos'],c:2},
+  {q:'Cual es el radio del area de porteria medida desde la linea de gol?',o:['3 metros','6 metros','7 metros','9 metros'],c:1},
+  {q:'Que posicion juega entre los defensores rivales, cerca de la linea de 6 metros?',o:['Extremo','Central','Portero','Pivote'],c:3},
+  {q:'Cuantos pasos maximo puede dar un jugador con el balon en las manos sin botarlo?',o:['2 pasos','3 pasos','4 pasos','Ilimitados'],c:1},
+  {q:'Desde que distancia se ejecuta el lanzamiento equivalente al penalti en balonmano?',o:['5 metros','6 metros','7 metros','9 metros'],c:2}
+];
+var qi=0,qs=0,qa=false;
+
+function rQ(){
+  var qq=document.getElementById('qQ'),qo=document.getElementById('qOpts'),qn=document.getElementById('qNxt'),qr=document.getElementById('qRes'),pf=document.getElementById('qPF'),st=document.getElementById('qStep'),stx=document.getElementById('qScT');
+  if(qi>=QD.length){
+    qq.style.display='none';qo.style.display='none';qn.classList.remove('sh');qr.style.display='block';
+    var pct=Math.round((qs/QD.length)*100);
+    document.getElementById('fSc').textContent=qs+'/'+QD.length;
+    document.getElementById('scCir').style.setProperty('--pct',pct+'%');
+    if(pct>=80){document.getElementById('rTit').textContent='Excelente conocimiento';document.getElementById('rMsg').textContent='Dominas los fundamentos del balonmano. Estas listo para el siguiente nivel.';}
+    else if(pct>=50){document.getElementById('rTit').textContent='Buen trabajo';document.getElementById('rMsg').textContent='Tienes una base solida. Repasa los detalles y volveras a mejorar.';}
+    else{document.getElementById('rTit').textContent='Sigue aprendiendo';document.getElementById('rMsg').textContent='Revisa las secciones anteriores y vuelve a intentarlo.';}
+    pf.style.width='100%';return;
+  }
+  qr.style.display='none';qq.style.display='block';qo.style.display='flex';
+  var d=QD[qi];qq.textContent=d.q;
+  qq.style.opacity='0';qq.style.transform='translateY(10px)';
+  setTimeout(function(){qq.style.opacity='1';qq.style.transform='translateY(0)';},50);
+  st.textContent='Pregunta '+(qi+1)+' de '+QD.length;stx.textContent='Puntaje: '+qs;
+  pf.style.width=((qi)/QD.length*100)+'%';qn.classList.remove('sh');qa=false;
+  qo.innerHTML='';
+  ['A','B','C','D'].forEach(function(l,i){
+    var b=document.createElement('button');b.className='qob';b.setAttribute('aria-label','Opcion '+l+': '+d.o[i]);
+    b.innerHTML='<span class="ol">'+l+'</span>'+d.o[i];
+    b.addEventListener('click',function(){selA(i,b);});
+    qo.appendChild(b);
+  });
+}
+
+function selA(i,btn){
+  if(qa)return;qa=true;AE.click();
+  var cor=QD[qi].c,all=document.querySelectorAll('.qob');
+  all.forEach(function(b){b.classList.add('dis');});
+  if(i===cor){
+    btn.classList.add('ok','pulse-glow');qs++;
+    AE.ok();
+    spawnQuizParticles('rgba(6,182,212,.8)',18);
+  }else{
+    btn.classList.add('no','shake');all[cor].classList.add('ok');
+    AE.no();
+  }
+  document.getElementById('qScT').textContent='Puntaje: '+qs;
+  var nb=document.getElementById('qNxt');nb.classList.add('sh');nb.focus();
+}
+
+document.getElementById('qNxt').addEventListener('click',function(){AE.click();qi++;rQ();});
+document.getElementById('qRst').addEventListener('click',function(){AE.click();qi=0;qs=0;qa=false;rQ();});
+rQ();
+
+})();
+</script>
+</body>
+</html>

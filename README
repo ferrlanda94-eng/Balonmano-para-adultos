@@ -1,0 +1,160 @@
+# 🚀 Handball Academy - Proyecto Educativo Interactivo
+
+**Una PWA moderna y dinámica diseñada para enseñar balonmano a jóvenes (14-20 años).**
+
+![Version](https://img.shields.io/badge/version-2.0-blue)
+![Status](https://img.shields.io/badge/status-complete-green)
+![Tech](https://img.shields.io/badge/tech-HTML5--CSS3--JS-orange)
+
+---
+
+## 📋 Índice
+
+- [Descripción General](#-descripción-general)
+- [Características Principales](#-características-principales)
+- [Tecnologías Utilizadas](#-tecnologías-utilizadas)
+- [Estructura de Archivos](#-estructura-de-archivos)
+- [Guía de Instalación y Uso](#-guía-de-instalación-y-uso)
+- [Créditos y Licencia](#-créditos-y-licencia)
+
+---
+
+## 📌 Descripción General
+
+Handball Academy es una aplicación web educativa de una sola página (**Single File Component**) diseñada para transmitir la pasión y el dinamismo del balonmano de manera moderna y atractiva para el público juvenil.
+
+El proyecto combina un diseño visual de alto nivel, inspirado en marcas deportivas como Nike y ESPN, con interactividad inmersiva. Todo el código (HTML, CSS, JS y Assets SVG) reside en un único archivo `balonmano-juvenil.html` para facilitar su despliegue y portabilidad.
+
+**Objetivo Educativo:**
+- Enseñar reglas básicas del balonmano.
+- Visualizar posiciones en el campo.
+- Explicar tipos de lanzamiento (Salto, Suspensión, Apoyo, Cadera).
+- Mostrar la función del portero.
+- Probar el conocimiento a través de un quiz interactivo.
+
+---
+
+## ✨ Características Principales
+
+### 🎨 Diseño Visual Premium
+- **Estética Deportiva Moderna:** Inspirada en Nike/ESPN/FIFA, sin elementos infantiles o cartoon.
+- **Paleta de Colores Deportiva:**
+  - Fondo: `#0F172A` (Negro Suave)
+  - Acentos: `#2563EB` (Azul), `#06B6D4` (Cyan), `#F97316` (Naranja)
+- **Tipografías:** Montserrat, Poppins e Inter (Google Fonts).
+- **Glassmorphism:** Efectos de vidrio y desenfoque en cards y menús.
+- **Hover Premium:** Cards con elevación, escala 1.02, sombras profundas y efecto de luz que sigue al cursor (`--mx`, `--my`).
+
+### 🖼️ Contenido Visual 100% Balonmano
+- **No hay imágenes aleatorias ni paisajes.**
+- **Todo el contenido visual se genera con SVGs creados in-code:**
+  - Animación de jugadores en la introducción.
+  - Ilustraciones vectoriales específicas para cada tipo de lanzamiento (con animaciones de movimiento).
+  - Animación detallada del portero en su sección.
+- **Efecto Gallery Hover:** Implementación exacta de `clip-path` diagonal para interacción entre dos imágenes de cada lanzamiento.
+
+### 🎮 Interactividad y Juegos
+1.  **Mini-Juego del Portero (Canvas):**
+    - Botones "¡GOOOL!" y "¡ATAJAR!".
+    - Simulación de balones entrando con física básica.
+    - Partículas explosivas al meter gol o atajar.
+    - Efecto de sacudida (shake) en la portería.
+2.  **Desafío de Balonmano (Quiz):**
+    - 6 preguntas interactivas con opciones múltiples.
+    - Barra de progreso animada con gradiente.
+    - Feedback inmediato:
+      - **Acierto:** Glow cyan, mini-partículas, pulso, sonido ascendente.
+      - **Fallo:** Shake rojo, sonido grave.
+    - Pantalla de resultados con círculo de puntaje (`conic-gradient`).
+
+### 🔊 Sonidos Deportivos (Web Audio API)
+- **Sin archivos externos.** Todos los sonidos se sintetizan en tiempo real usando Web Audio API.
+- Incluye sonidos para:
+  - ✅ Respuesta Correcta (Arpegio ascendente).
+  - ❌ Respuesta Incorrecta (Tono grave).
+  - ⚽ Gol (Melodía celebratoria).
+  - 🧤 Atajada (Impacto rápido).
+  - 🖱️ Click de botón.
+
+### 📱 PWA y Responsive
+- **Diseño Mobile-First:** Optimizado para celulares, tablets y escritorio.
+- **Manifest Inline & Service Worker:** La aplicación es instalable y funciona en modo offline (datos cacheados).
+- **Menú Hamburguesa:** Funcional con animaciones suaves en móviles.
+
+---
+
+## 🛠 Tecnologías Utilizadas
+
+| Tecnología | Uso en el Proyecto |
+| :--- | :--- |
+| **HTML5** | Estructura semántica, SVG inline, Canvas para partículas y juegos. |
+| **CSS3 Avanzado** | Flexbox, CSS Grid, Variables CSS, Backdrop-filter, Clip-path, Keyframes. |
+| **JavaScript Vanilla** | Lógica del quiz, audio synthesis, animaciones de canvas, scroll reveal. |
+| **Web Audio API** | Sintetizador de sonidos (Oscillators, GainNodes). |
+| **IntersectionObserver** | Detectar scroll para animaciones "Fade Up" y "Slide In". |
+
+---
+
+## 📂 Estructura de Archivos
+
+El proyecto se entrega como un único archivo para máxima simplicidad:
+
+```
+.
+└── balonmano-juvenil.html
+```
+
+**Dentro del archivo:**
+1.  `<style>`: Todo el CSS (Reset, Variables, Componentes, Animaciones, Media Queries).
+2.  `<body>`:
+    *   Navegación fija (Backdrop-filter).
+    *   Sección Hero con Canvas de partículas.
+    *   Secciones Educativas (Reglas, Lanzamientos, Portero).
+    *   Quiz Interactivo con Canvas de partículas.
+    *   Footer.
+3.  `<script>`:
+    *   Motor de Audio.
+    *   Sistema de Partículas.
+    *   Lógica del Quiz.
+    *   Animaciones del Juego del Portero (Canvas).
+    *   Manifest & Service Worker (como Blobs).
+
+---
+
+## 🚀 Guía de Instalación y Uso
+
+### Instalación
+1.  Descarga el archivo `balonmano-juvenil.html`.
+2.  Colócalo en cualquier servidor web (Apache, Nginx) o ábrelo directamente en tu navegador (Chrome, Firefox, Safari, Edge).
+3.  **Opcional - Modo PWA:**
+    *   Debido a que el Manifest y Service Worker se generan dinámicamente con JavaScript para mantener todo en un solo archivo, la funcionalidad de "Instalar App" funciona mejor si el archivo se sirve vía HTTP/HTTPS, no vía `file://`.
+
+### Uso
+1.  **Navegación:** Usa el menú superior o el botón de hamburguesa (en móvil) para navegar entre secciones.
+2.  **Explorar Visual:** Pasa el cursor sobre las cards para ver el efecto de luz. Pasa el mouse sobre las imágenes de "Tipos de Lanzamiento" para ver el efecto de división diagonal.
+3.  **Interactividad:**
+    *   Ve a la sección **Portero** y haz clic en "GOOOL!" o "ATAJAR!" para ver la animación y escuchar el sonido.
+    *   Ve a la sección **Desafio** al final para jugar el Quiz. Haz clic en las opciones y observa los efectos visuales y auditivos.
+
+---
+
+## ⚠️ Notas Importantes
+
+*   **Audio:** Los navegadores modernos bloquean el sonido hasta que el usuario interactúa con la página (click o touch). El primer click en la aplicación activará el contexto de audio.
+*   **Performance:** El uso de `requestAnimationFrame` para animaciones y `IntersectionObserver` para scroll asegura 60fps fluidos y bajo consumo de recursos.
+*   **Imágenes:** Todas las ilustraciones son SVGs generados programáticamente. No hay carga de imágenes externas (JPG/PNG), lo que hace que la aplicación cargue instantáneamente.
+
+---
+
+## 📜 Créditos y Licencia
+
+**Desarrollo:**
+Diseñado y desarrollado como una demostración de ingeniería Front-End moderna.
+
+**Licencia:**
+Este proyecto se proporciona con fines educativos. El código y los activos visuales generados (SVGs) son libres para su uso y modificación.
+
+**Recursos:**
+- Fuentes: Google Fonts (Montserrat, Poppins, Inter).
+- Iconos: SVG Inline.
+- Datos: Contenido educativo sobre balonmano (reglas básicas).
